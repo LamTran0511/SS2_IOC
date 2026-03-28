@@ -2,6 +2,7 @@ package re.edu.repositories;
 
 import org.springframework.stereotype.Repository;
 import re.edu.models.Task;
+import re.edu.models.User;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -24,5 +25,19 @@ public class TaskRepository {
 
     public List<Task> findAll() {
         return tasks;
+    }
+
+    public Task findbyID(String id) { return null; }
+
+    public List<Task> findByString(String keyword) {
+        return tasks.stream()
+                .filter(t->t.getTitle() != null &&
+                        t.getTitle().toLowerCase().contains(keyword.toLowerCase()))
+                .toList();
+    }
+
+    public Task createData(Task newTask) {
+        tasks.add(newTask);
+        return newTask;
     }
 }

@@ -19,4 +19,12 @@ public class UserService {
     public List<User> findAllUsers() {
         return userRepository.findAll();
     }
+
+    public User findByID(String id) {
+        return userRepository.findById(id);
+    }
+
+    public List<User> findByString(String keyword) {
+        return userRepository.findByString(keyword);
+    }
 }

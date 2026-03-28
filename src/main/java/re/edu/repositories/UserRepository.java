@@ -19,4 +19,17 @@ public class UserRepository {
     public List<User> findAll() {
         return users;
     }
+
+    public User findById(String id) {
+        return users.stream().filter(u -> u.getId().equals(id))
+                .findFirst()
+                .orElse(null);
+    }
+
+    public List<User> findByString(String keyword) {
+        return users.stream()
+                .filter(u->u.getUsername() != null &&
+                        u.getUsername().toLowerCase().contains(keyword.toLowerCase()))
+                .toList();
+    }
 }
